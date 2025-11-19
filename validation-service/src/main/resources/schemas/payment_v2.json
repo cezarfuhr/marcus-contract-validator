@@ -1,0 +1,84 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://openfinance-brasil.github.io/schemas/payment_v2.json",
+  "title": "Payment Initiation V2",
+  "description": "Schema para iniciação de pagamentos - Open Finance Brasil v2.0.0",
+  "type": "object",
+  "required": ["data"],
+  "properties": {
+    "data": {
+      "type": "object",
+      "description": "Dados do pagamento",
+      "required": [
+        "paymentId",
+        "consentId",
+        "creationDateTime",
+        "statusUpdateDateTime",
+        "status",
+        "payment"
+      ],
+      "properties": {
+        "paymentId": {
+          "type": "string",
+          "description": "Identificador único do pagamento",
+          "minLength": 1,
+          "maxLength": 100,
+          "example": "PAY-123456789"
+        },
+        "consentId": {
+          "type": "string",
+          "description": "Identificador do consentimento",
+          "pattern": "^urn:[a-zA-Z0-9][a-zA-Z0-9\\-]{0,31}:[a-zA-Z0-9()+,\\-.:=@;$_!*'%/?#]+$",
+          "minLength": 1,
+          "maxLength": 256,
+          "example": "urn:bancoex:C1DD33123"
+        },
+        "creationDateTime": {
+          "type": "string",
+          "description": "Data e hora de criação",
+          "format": "date-time",
+          "example": "2021-05-21T08:30:00Z"
+        },
+        "statusUpdateDateTime": {
+          "type": "string",
+          "description": "Data e hora da última atualização",
+          "format": "date-time",
+          "example": "2021-05-21T08:30:00Z"
+        },
+        "status": {
+          "type": "string",
+          "description": "Status do pagamento",
+          "enum": [
+            "PDNG",
+            "PART",
+            "PATC",
+            "ACCP",
+            "ACPC",
+            "ACSC",
+            "ACCC",
+            "RJCT"
+          ],
+          "example": "ACSC"
+        },
+        "payment": {
+          "type": "object",
+          "required": ["amount", "currency"],
+          "properties": {
+            "amount": {
+              "type": "string",
+              "description": "Valor do pagamento",
+              "pattern": "^\\d+\\.\\d{2}$",
+              "example": "100.12"
+            },
+            "currency": {
+              "type": "string",
+              "description": "Código da moeda",
+              "enum": ["BRL"],
+              "example": "BRL"
+            }
+          }
+        }
+      }
+    }
+  }
+}

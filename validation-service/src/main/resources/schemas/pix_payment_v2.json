@@ -1,0 +1,155 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://openfinance-brasil.github.io/schemas/pix_payment_v2.json",
+  "title": "PIX Payment Initiation V2",
+  "description": "Schema para iniciação de pagamento Pix - Open Finance Brasil v2.1.0",
+  "type": "object",
+  "required": ["data"],
+  "properties": {
+    "data": {
+      "type": "object",
+      "description": "Dados do pagamento Pix",
+      "required": [
+        "paymentId",
+        "endToEndId",
+        "amount",
+        "currency"
+      ],
+      "properties": {
+        "paymentId": {
+          "type": "string",
+          "description": "Identificador único do pagamento",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9\\-]+$",
+          "example": "TXpRMU5UZzFNamMxT1RreFl6SXo"
+        },
+        "endToEndId": {
+          "type": "string",
+          "description": "Identificador fim a fim do Pix",
+          "pattern": "^E[0-9]{8}[0-9]{4}(0[1-9]|1[0-2])(0[1-9]|[12][0-9]|3[01]).*",
+          "minLength": 32,
+          "maxLength": 32,
+          "example": "E12345678202201011234567890123456"
+        },
+        "amount": {
+          "type": "string",
+          "description": "Valor do pagamento em reais com 2 casas decimais",
+          "pattern": "^\\d+\\.\\d{2}$",
+          "example": "100.00"
+        },
+        "currency": {
+          "type": "string",
+          "description": "Código da moeda (ISO 4217)",
+          "enum": ["BRL"],
+          "default": "BRL",
+          "example": "BRL"
+        },
+        "localInstrument": {
+          "type": "string",
+          "description": "Especifica o tipo de arranjo de pagamento Pix",
+          "enum": [
+            "MANU",
+            "DICT",
+            "QRDN",
+            "QRES",
+            "INIC"
+          ],
+          "example": "DICT"
+        },
+        "qrCode": {
+          "type": "string",
+          "description": "QR Code Pix para pagamento",
+          "minLength": 1,
+          "maxLength": 512,
+          "example": "00020126580014br.gov.bcb.pix..."
+        },
+        "proxy": {
+          "type": "string",
+          "description": "Chave Pix do recebedor",
+          "minLength": 1,
+          "maxLength": 77,
+          "example": "12345678901"
+        },
+        "creditorAccount": {
+          "type": "object",
+          "description": "Conta do recebedor",
+          "required": ["ispb", "number", "accountType"],
+          "properties": {
+            "ispb": {
+              "type": "string",
+              "description": "ISPB da instituição",
+              "pattern": "^[0-9]{8}$",
+              "example": "12345678"
+            },
+            "issuer": {
+              "type": "string",
+              "description": "Código da agência",
+              "pattern": "^[0-9]{1,4}$",
+              "example": "1234"
+            },
+            "number": {
+              "type": "string",
+              "description": "Número da conta",
+              "minLength": 1,
+              "maxLength": 20,
+              "example": "1234567890"
+            },
+            "accountType": {
+              "type": "string",
+              "description": "Tipo de conta",
+              "enum": [
+                "CACC",
+                "SLRY",
+                "SVGS",
+                "TRAN"
+              ],
+              "example": "CACC"
+            }
+          }
+        },
+        "remittanceInformation": {
+          "type": "string",
+          "description": "Informações adicionais do pagamento",
+          "minLength": 1,
+          "maxLength": 140,
+          "example": "Pagamento de fatura"
+        },
+        "cnpjInitiator": {
+          "type": "string",
+          "description": "CNPJ da instituição iniciadora",
+          "pattern": "^[0-9]{14}$",
+          "example": "12345678901234"
+        },
+        "transactionIdentification": {
+          "type": "string",
+          "description": "Identificação da transação",
+          "minLength": 1,
+          "maxLength": 35,
+          "example": "E90400888202012071234567890123456789"
+        },
+        "creationDateTime": {
+          "type": "string",
+          "description": "Data e hora de criação do pagamento",
+          "format": "date-time",
+          "example": "2021-01-07T08:30:00Z"
+        },
+        "status": {
+          "type": "string",
+          "description": "Status do pagamento",
+          "enum": [
+            "PDNG",
+            "PART",
+            "PATC",
+            "ACCP",
+            "ACPC",
+            "ACSC",
+            "ACCC",
+            "RJCT"
+          ],
+          "example": "ACSC"
+        }
+      }
+    }
+  }
+}

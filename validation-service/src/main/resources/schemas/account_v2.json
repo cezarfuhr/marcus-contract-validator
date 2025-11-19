@@ -1,0 +1,161 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://openfinance-brasil.github.io/schemas/account_v2.json",
+  "title": "Account Information V2",
+  "description": "Schema para consulta de contas bancárias - Open Finance Brasil v2.0.0",
+  "type": "object",
+  "required": ["data"],
+  "properties": {
+    "data": {
+      "type": "object",
+      "description": "Dados da conta bancária",
+      "required": [
+        "brandName",
+        "companyCnpj",
+        "type",
+        "compeCode",
+        "branchCode",
+        "number",
+        "checkDigit"
+      ],
+      "properties": {
+        "brandName": {
+          "type": "string",
+          "description": "Nome da marca reportada pelo participante do Open Finance",
+          "minLength": 1,
+          "maxLength": 80,
+          "example": "Organização A"
+        },
+        "companyCnpj": {
+          "type": "string",
+          "description": "CNPJ da instituição financeira",
+          "pattern": "^[0-9]{14}$",
+          "example": "21128159000166"
+        },
+        "type": {
+          "type": "string",
+          "description": "Tipo de conta",
+          "enum": [
+            "CONTA_DEPOSITO_A_VISTA",
+            "CONTA_POUPANCA",
+            "CONTA_PAGAMENTO_PRE_PAGA"
+          ],
+          "example": "CONTA_DEPOSITO_A_VISTA"
+        },
+        "compeCode": {
+          "type": "string",
+          "description": "Código COMPE da instituição",
+          "pattern": "^[0-9]{3}$",
+          "example": "001"
+        },
+        "branchCode": {
+          "type": "string",
+          "description": "Código da agência",
+          "pattern": "^[0-9]{4}$",
+          "example": "6272"
+        },
+        "number": {
+          "type": "string",
+          "description": "Número da conta",
+          "minLength": 1,
+          "maxLength": 20,
+          "example": "94088392"
+        },
+        "checkDigit": {
+          "type": "string",
+          "description": "Dígito verificador da conta",
+          "pattern": "^[0-9]{1}$",
+          "example": "4"
+        },
+        "accountId": {
+          "type": "string",
+          "description": "Identificador único da conta",
+          "minLength": 1,
+          "maxLength": 100,
+          "example": "92792126019929279212650822221989319252576"
+        },
+        "status": {
+          "type": "string",
+          "description": "Status da conta",
+          "enum": [
+            "AVAILABLE",
+            "PENDING_AUTHORISATION",
+            "TEMPORARILY_UNAVAILABLE",
+            "UNAVAILABLE"
+          ],
+          "example": "AVAILABLE"
+        },
+        "currency": {
+          "type": "string",
+          "description": "Código da moeda (ISO 4217)",
+          "enum": ["BRL"],
+          "default": "BRL",
+          "example": "BRL"
+        },
+        "availableAmount": {
+          "type": "string",
+          "description": "Saldo disponível na conta",
+          "pattern": "^-?\\d+\\.\\d{2}$",
+          "example": "1000.04"
+        },
+        "blockedAmount": {
+          "type": "string",
+          "description": "Saldo bloqueado",
+          "pattern": "^\\d+\\.\\d{2}$",
+          "example": "0.00"
+        },
+        "automaticallyInvestedAmount": {
+          "type": "string",
+          "description": "Valor aplicado automaticamente",
+          "pattern": "^\\d+\\.\\d{2}$",
+          "example": "0.00"
+        }
+      }
+    },
+    "links": {
+      "type": "object",
+      "description": "Links para navegação",
+      "properties": {
+        "self": {
+          "type": "string",
+          "format": "uri",
+          "example": "https://api.banco.com.br/open-banking/accounts/v2/accounts"
+        },
+        "first": {
+          "type": "string",
+          "format": "uri"
+        },
+        "prev": {
+          "type": "string",
+          "format": "uri"
+        },
+        "next": {
+          "type": "string",
+          "format": "uri"
+        },
+        "last": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "description": "Metadados da resposta",
+      "properties": {
+        "totalRecords": {
+          "type": "integer",
+          "description": "Total de registros",
+          "minimum": 0,
+          "example": 1
+        },
+        "totalPages": {
+          "type": "integer",
+          "description": "Total de páginas",
+          "minimum": 1,
+          "example": 1
+        }
+      }
+    }
+  }
+}
